@@ -1,0 +1,4 @@
+Contact: mailto:montiesprache@gmail.com
+Expires: 2027-12-04T00:00:00Z
+Preferred-Languages: en, de, ru
+Canonical: https://terraboard.app/.well-known/security.txt
