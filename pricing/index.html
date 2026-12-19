@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Pricing: Terra Cloud plans – Terra Board</title>
+<meta name="description" content="Terra Board is free on your computer. Terra Cloud adds every device and live sharing: Basic €7.50 a month with 20 GB, Pro €15 a month with 100 GB, VAT included, or 20% less billed yearly. Cancel any time.">
+<link rel="canonical" href="https://terraboard.app/pricing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terra Board">
+<meta property="og:title" content="Pricing: Terra Cloud plans – Terra Board">
+<meta property="og:description" content="Terra Board is free on your computer. Terra Cloud adds every device and live sharing: Basic €7.50 a month with 20 GB, Pro €15 a month with 100 GB, VAT included, or 20% less billed yearly. Cancel any time.">
+<meta property="og:url" content="https://terraboard.app/pricing/">
+<meta property="og:image" content="https://terraboard.app/img/og-image.png">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=2026-12-17">
+<link rel="stylesheet" href="../pricing/pricing.css?v=2026-12-19c">
+<script type="module" src="pricing.js?v=2026-12-19"></script>
+</head>
+<body class="plans-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="30" height="30">Terra Board</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../pricing/" aria-current="page">Pricing</a>
+      <a href="https://app.terraboard.app">Open in browser</a>
+    </nav>
+    <a class="button secondary get" href="../#install">Get Terra Board</a>
+    <details class="menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="../#features">Features</a>
+        <a href="../pricing/" aria-current="page">Pricing</a>
+        <a href="https://app.terraboard.app">Open in browser</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="price-head">
+      <div>
+        <h1>Your boards, on every device.</h1>
+        <p class="lead">Terra Board is a whiteboard for notes, pictures, PDFs and tables. Boards on your computer are free, without limit. A plan adds Terra Cloud: your boards on your phone, tablet and in the browser, shared with the people you choose.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly, save 20%</button></div>
+    </div>
+
+    <section class="yours" id="yours" aria-label="Your plan" hidden>
+      <div>
+        <h2>Your plan: <span id="yours-plan"></span></h2>
+        <p id="yours-text"></p>
+        <p class="small">Signed in as <span id="yours-email"></span></p>
+      </div>
+      <div class="yours-do">
+        <button type="button" class="button secondary" id="manage" hidden>Manage plan</button>
+        <a class="button secondary" id="apple" href="https://apps.apple.com/account/subscriptions" hidden>Manage in the App Store</a>
+        <button type="button" class="text-button" id="sign-out">Sign out</button>
+      </div>
+    </section>
+    <p class="page-note" id="note" role="status" hidden></p>
+
+    <div class="plans">
+      <section class="plan free" aria-labelledby="plan-free">
+        <h2 id="plan-free">Free</h2>
+        <p class="who">Boards on your own computer</p>
+        <p class="price"><span>€0</span></p>
+        <p class="per">Free, no time limit</p>
+        <a class="button" href="../#install">Get Terra Board</a>
+        <ul>
+          <li><b>Unlimited boards</b> on your computer</li>
+          <li><b>All the board tools</b></li>
+          <li>Works <b>offline</b></li>
+          <li>Windows, Mac and Linux, <b>no account needed</b></li>
+        </ul>
+        <p class="not">Not included: Terra Cloud sync, sharing and live editing.</p>
+        <picture class="pic"><source srcset="../img/plan-free-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/plan-free-light.webp" alt="A board with a photo, a note and a checklist, on one computer" width="1200" height="600"></picture>
+      </section>
+      <section class="plan basic" data-plan="basic" aria-labelledby="plan-basic">
+        <h2 id="plan-basic">Basic</h2>
+        <p class="who">Your boards on all your devices</p>
+        <p class="price"><span class="amt">€7.50</span><small>a month</small></p>
+        <p class="per">Billed monthly. VAT included.</p>
+        <p class="offer" hidden></p>
+        <button type="button" class="button choose" data-does="get">Get Terra Board</button>
+        <ul>
+          <li><b>20 GB</b> in Terra Cloud</li>
+          <li><b>5 editors</b> and <b>10 viewers</b> on each board</li>
+          <li>About <b>50 board-hours</b> of live use a month</li>
+          <li>Windows, Mac, Linux, iPhone, iPad, Android and the web</li>
+        </ul>
+        <picture class="pic"><source srcset="../img/plan-basic-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/plan-basic-light.webp" alt="The same board on a computer and a phone, with another person’s pointer on it" width="1200" height="600"></picture>
+      </section>
+      <section class="plan pro" data-plan="pro" aria-labelledby="plan-pro">
+        <h2 id="plan-pro">Pro</h2>
+        <p class="who">For bigger teams and big libraries</p>
+        <p class="price"><span class="amt">€15</span><small>a month</small></p>
+        <p class="per">Billed monthly. VAT included.</p>
+        <p class="offer" hidden></p>
+        <button type="button" class="button choose" data-does="get">Get Terra Board</button>
+        <ul>
+          <li><b>100 GB</b> in Terra Cloud</li>
+          <li><b>15 editors</b> and <b>35 viewers</b> on each board</li>
+          <li>About <b>300 board-hours</b> of live use a month</li>
+          <li>Everything in Basic</li>
+        </ul>
+        <picture class="pic"><source srcset="../img/plan-pro-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/plan-pro-light.webp" alt="The same board with six other people’s pointers on it at once" width="1200" height="600"></picture>
+      </section>
+    </div>
+    <p class="under" id="soon">Plans aren’t on sale yet. Until they are, Terra Cloud is free.</p>
+    <p class="under" id="sign-in-line">Already have a plan? <button type="button" class="text-button" id="sign-in">Sign in</button></p>
+
+    <ul class="fair" aria-label="Good to know">
+      <li><b>The app is free</b>Boards on your computer, without limit.</li>
+      <li><b>Cancel any time</b>Your plan runs to the end of what you paid for.</li>
+      <li><b>14 days to change your mind</b>You get all your money back. <a href="../refunds/">Refund policy</a></li>
+      <li><b>VAT included</b>In the EU, the price you see is the price you pay.</li>
+    </ul>
+
+    <section class="compare" aria-labelledby="compare">
+      <h2 id="compare">Compare plans</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><td><span class="sr">What you get</span></td><th scope="col" class="free">Free</th><th scope="col" class="basic">Basic</th><th scope="col" class="pro">Pro</th></tr></thead>
+        <tbody>
+          <tr class="group"><th colspan="4" scope="colgroup">On your computer</th></tr>
+          <tr><th scope="row">Boards</th><td>No limit</td><td>No limit</td><td>No limit</td></tr>
+          <tr><th scope="row">All the board tools</th><td><i class="ck" role="img" aria-label="Included"></i></td><td><i class="ck" role="img" aria-label="Included"></i></td><td><i class="ck" role="img" aria-label="Included"></i></td></tr>
+          <tr><th scope="row">Account</th><td>Not needed</td><td>For Terra Cloud</td><td>For Terra Cloud</td></tr>
+          <tr class="group"><th colspan="4" scope="colgroup">Terra Cloud</th></tr>
+          <tr><th scope="row">Cloud space</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>20 GB</td><td>100 GB</td></tr>
+          <tr><th scope="row">Cloud boards</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>No limit</td><td>No limit</td></tr>
+          <tr><th scope="row">Files</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>200,000</td><td>500,000</td></tr>
+          <tr><th scope="row">Each file in the cloud</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>Up to 256 MB</td><td>Up to 256 MB</td></tr>
+          <tr><th scope="row">Bigger files</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>Any size, device to device</td><td>Any size, device to device</td></tr>
+          <tr class="group"><th colspan="4" scope="colgroup">Working together</th></tr>
+          <tr><th scope="row">People who can edit, on each board</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>5</td><td>15</td></tr>
+          <tr><th scope="row">People who can view, on each board</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>10</td><td>35</td></tr>
+          <tr><th scope="row">Live use a month</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td>About 50 board-hours</td><td>About 300 board-hours</td></tr>
+          <tr class="group"><th colspan="4" scope="colgroup">Your devices</th></tr>
+          <tr><th scope="row">Windows, Mac and Linux</th><td><i class="ck" role="img" aria-label="Included"></i></td><td><i class="ck" role="img" aria-label="Included"></i></td><td><i class="ck" role="img" aria-label="Included"></i></td></tr>
+          <tr><th scope="row">iPhone, iPad, Android and the web</th><td><span class="no" role="img" aria-label="Not included">–</span></td><td><i class="ck" role="img" aria-label="Included"></i></td><td><i class="ck" role="img" aria-label="Included"></i></td></tr>
+          <tr class="group"><th colspan="4" scope="colgroup">Price, VAT included</th></tr>
+          <tr><th scope="row">Monthly</th><td>€0</td><td>€7.50 a month</td><td>€15 a month</td></tr>
+          <tr><th scope="row">Yearly</th><td>€0</td><td>€6 a month, billed yearly</td><td>€12 a month, billed yearly</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="paying" aria-labelledby="questions">
+      <h2 id="questions">Questions about paying</h2>
+      <div>
+        <details open><summary>Do I need a plan to use Terra Board?</summary><p>No. The app is free on Windows, Mac and Linux, with unlimited boards on your computer. A plan is only for Terra Cloud: your boards on your phone, tablet and in the browser, and shared with other people. You don’t need one to work on a board that someone with a plan shares with you.</p></details>
+        <details><summary>What is a board-hour of live use?</summary><p>Live use is seeing other people’s pointers, drags and typing as they happen. One board-hour is about an hour of people working live on one board; quiet boards use less. When the month’s live use is spent, live movement pauses until the next month. Changes still reach everyone, usually within about a second.</p></details>
+        <details><summary>Who uses up my limits?</summary><p>Everyone you invite to your boards counts toward your plan. People with a paid plan of their own don’t take a place on your boards, and they use their own live time.</p></details>
+        <details><summary>Can I cancel any time?</summary><p>Yes, here under Manage plan. Cancelling stops the next renewal, and your plan runs until the end of the time you paid for.</p></details>
+        <details><summary>Can I get my money back?</summary><p>You can change your mind within 14 days of buying a plan and get all your money back. Renewals and the rest of a period aren’t refunded, except where the law says so. The <a href="../refunds/">refund policy</a> has the details.</p></details>
+        <details><summary>What happens to my boards if I stop paying?</summary><p>Boards on your computer stay free, without limit. Your cloud boards become read-only and stay for 30 days after Basic or 90 days after Pro, so you can move them to your computer for free or take a plan again. After that the cloud copies are removed. We email you before that.</p></details>
+        <details><summary>Can I switch plans later?</summary><p>Yes, on this page. Going up starts at once and you pay the difference for the rest of the period; going down starts at the next renewal. A plan bought on an iPhone or iPad is changed in the App Store.</p></details>
+        <details><summary>Is there a plan for companies?</summary><p>Yes: more people, more space or your own server, by agreement. Write to <a href="mailto:support@terraboard.app">support@terraboard.app</a>.</p></details>
+        <details><summary>Who takes the payment?</summary><p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. It takes the payment, handles VAT, sends your receipt and helps with refunds. Our <a href="../terms/">terms of use</a>, <a href="../refunds/">refund policy</a> and <a href="../privacy/">privacy policy</a> apply.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Terra Board by Social Artworks</p>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="mailto:support@terraboard.app">Contact</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refunds/">Refunds</a>
+      <a href="../withdraw/">Withdraw from contract</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../impressum/">Impressum</a>
+      <a href="../licenses/">Licenses</a>
+      <a href="mailto:support@terraboard.app">Report a problem or illegal content: support@terraboard.app</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="sign" aria-labelledby="sign-title">
+  <button type="button" class="dialog-x" id="sign-close" aria-label="Close">&times;</button>
+  <h2 id="sign-title">Sign in to Terra Cloud</h2>
+  <form id="email-form">
+    <p class="small">Use the account you have in Terra Board, or make a new one. We email you a code.</p>
+    <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <button type="submit" class="button">Send code</button>
+    <div class="providers">
+      <button type="button" class="button secondary" data-provider="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Continue with Google</button>
+      <button type="button" class="button secondary" data-provider="apple"><svg viewBox="0 0 17 20" width="17" height="20" aria-hidden="true"><path fill="currentColor" d="M14.06 10.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.12.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.28-.88-2.3-3.49ZM11.9 4.16c.6-.73 1.01-1.75.9-2.76-.87.03-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21Z"/></svg>Continue with Apple</button>
+    </div>
+  </form>
+  <form id="code-form" hidden>
+    <p class="small">We sent a code to <strong id="code-to"></strong>.</p>
+    <label>Code<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" required></label>
+    <button type="submit" class="button">Sign in</button>
+    <button type="button" class="text-button" id="other-address">Send a new code or use another address</button>
+  </form>
+  <p id="sign-status" role="status"></p>
+</dialog>
+<dialog id="change" aria-labelledby="change-title">
+  <h2 id="change-title"></h2>
+  <p id="change-text"></p>
+  <div class="dialog-do">
+    <button type="button" class="button secondary" id="change-no">Cancel</button>
+    <button type="button" class="button" id="change-yes"></button>
+  </div>
+</dialog>
+</body>
+</html>

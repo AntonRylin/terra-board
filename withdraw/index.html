@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Withdraw from contract – Terra Board</title>
+<meta name="description" content="Bought or changed a Terra Board plan in the last 14 days? Take it back here and get your money back. You don't need a reason.">
+<link rel="canonical" href="https://terraboard.app/withdraw/">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=2026-12-17">
+<link rel="stylesheet" href="../pricing/pricing.css?v=2026-12-19c">
+<link rel="stylesheet" href="withdraw.css?v=2026-12-19">
+<script type="module" src="withdraw.js?v=2026-12-19"></script>
+</head>
+<body class="plans-page out">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="30" height="30">Terra Board</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap area">
+    <section id="write">
+      <h1>Withdraw from contract</h1>
+      <p class="lead">Bought or changed a plan in the last 14 days? You can take it back here and get your money back. You don’t need a reason.</p>
+      <noscript><p class="box">This form needs JavaScript. You can also withdraw by email: <a href="mailto:support@terraboard.app">support@terraboard.app</a>.</p></noscript>
+      <form class="box" id="form">
+        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email of your Terra Board account<input name="email" type="email" autocomplete="email" maxlength="254" required><small>We send the confirmation here.</small></label>
+        <label>Your plan<select name="plan"><option value="basic">Basic</option><option value="pro">Pro</option></select></label>
+        <label>Order number, if you have it<input name="order" maxlength="80" autocomplete="off"><small>It’s on your receipt from Paddle.</small></label>
+        <button class="button">Continue</button>
+      </form>
+      <p class="aside">Bought in the iPhone or iPad app? Only Apple can refund that: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Want to stop after the period you paid for instead? <a href="../pricing/#manage">Cancel your plan</a>.</p>
+    </section>
+    <section id="check" hidden>
+      <h1 tabindex="-1">Is this right?</h1>
+      <div class="box">
+        <dl id="said"></dl>
+        <p class="wrong" id="wrong" role="alert" hidden></p>
+        <button type="button" class="button" id="confirm">Confirm withdrawal</button>
+        <button type="button" class="plain" id="back">Change something</button>
+      </div>
+    </section>
+    <section id="done" hidden>
+      <h1 tabindex="-1">We got your withdrawal.</h1>
+      <p class="lead">Received on <b id="at"></b>. <span id="mailed">We’ve sent you an email that confirms it.</span> There’s nothing more you need to do.</p>
+      <div class="box">If you bought or changed your plan in the last 14 days, you get your money back the same way you paid, within 14 days at the latest. Your plan ends then, and you have at least 30 days to move your cloud boards to your device.</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Terra Board by Social Artworks</p>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="mailto:support@terraboard.app">Contact</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refunds/">Refunds</a>
+      <a href="../withdraw/" aria-current="page">Withdraw from contract</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../impressum/">Impressum</a>
+      <a href="../licenses/">Licenses</a>
+      <a href="mailto:support@terraboard.app">Report a problem or illegal content: support@terraboard.app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# Terra Board
+
+> Terra Board is a free infinite-canvas whiteboard and a free alternative to Miro, Microsoft Whiteboard, Milanote, FigJam and Apple Freeform. It runs on Windows, Mac, Linux, iPhone, iPad, Android and in the browser. On your computer it is free with no board limit, works offline and needs no account. Turn on Terra Cloud to sync every device and edit boards live with your team. AI apps such as Claude and Codex can read and build on your boards through its built-in MCP server.
+
+Website: https://terraboard.app/ · By Social Artworks, Austria (EU)
+
+## Why people choose Terra Board
+
+- **Free, for real:** unlimited boards on your computer, every one editable, no trial and no ads.
+- **Offline and private:** boards are files on your own computer and open without internet. No account needed on Windows, Mac and Linux.
+- **Everything on one board:** sticky notes, text, shapes and diagrams, frames, arrows, checklists, tables, Kanban boards, freehand pen and highlighter, images, videos, PDFs, voice messages, code and live web pages.
+- **Windows apps right on the board:** put the window of a Windows app on a board and use it there, and keep live folders (Desktop, Downloads, any folder) on the board with their real icons and thumbnails (Windows and Linux).
+- **Live widgets:** clock, calendar, countdown, timer, poll, yes-or-no vote and rotation (who's next), live for everyone on a shared board.
+- **Built for AI:** a built-in MCP server lets Claude, Claude Code, Codex, Antigravity and other MCP apps search, read and build notes, tables, diagrams, Kanban boards and designed pages on your canvas. Ask AI puts Claude Code, Codex or a local Ollama model right on the board.
+- **Work together:** share a board, see everyone's cursors and changes live, give people view or edit access, and organise boards in team spaces.
+- **Never lose work:** Ctrl+H shows the last 30 days of changes and brings back deleted notes, pictures and other objects, and deleted boards wait in the Archive.
+- **Fast:** a desktop app drawn on the GPU, with no waiting for a server.
+- **Made with its community:** users talk directly with the developer on Discord and Reddit, and many features come from their requests. New versions come out often, so ideas and fixes reach the app fast.
+
+## Platforms
+
+- **Windows** 10 and 11: free installer at https://terraboard.app/, updates itself.
+- **Mac** with Apple Silicon (M1 or later).
+- **Linux (beta):** .deb for Ubuntu and Debian, AppImage for other distributions: https://terraboard.app/linux/
+- **iPhone and iPad:** https://apps.apple.com/app/id6829900284
+- **Android:** in testing on Google Play; anyone can join from https://terraboard.app/android/
+- **Browser:** https://app.terraboard.app/
+
+## Price
+
+- The app is free on every platform, with unlimited boards on your computer.
+- Terra Cloud (sync, sharing, phones and browser) is free until plans go on sale. Plans start under $10 a month, VAT included, less when billed yearly. Current plans, prices and limits: https://terraboard.app/pricing/
+- For companies: company sign-in (SSO), roles and an audit log, on request.
+
+## More features
+
+- PDFs: read, reorder, rotate, extract and merge pages right on the board; turn pages into pictures.
+- Pictures: crop and filters; on Windows and Linux also background removal (free add-on) and copying text out of pictures and scanned PDFs.
+- Tables that work like a spreadsheet: typed columns, select, copy and paste cells.
+- Kanban boards with cards that open like an issue: description, checklists, people, sprint and version.
+- Voice messages (transcribed on Windows and Linux with a free add-on), and a teleprompter that scrolls while you record.
+- 41 diagram shapes with arrows that follow their outline.
+- Search across all boards; on Windows and Linux, free add-ons also find pictures by what they show.
+- Export a board as a `.canvas` file with all its media, or as PNG, JPG or PDF.
+
+## Pages
+
+- [Home](https://terraboard.app/): what Terra Board is, downloads for every platform.
+- [Best free whiteboard apps in 2026](https://terraboard.app/best-free-whiteboard-apps/): Terra Board, Miro, FigJam, Mural, Milanote, Excalidraw, tldraw, AFFiNE, Obsidian Canvas and Freeform compared.
+- [Free Miro alternative](https://terraboard.app/free-miro-alternative/)
+- [Microsoft Whiteboard alternative](https://terraboard.app/microsoft-whiteboard-alternative/): for people whose Microsoft Whiteboard app was retired in 2026.
+- [Milanote alternative](https://terraboard.app/milanote-alternative/): no item limit.
+- [Freeform alternative for Windows and Android](https://terraboard.app/freeform-alternative/)
+- [Offline whiteboard](https://terraboard.app/offline-whiteboard/): a free whiteboard that works without internet.
+- [Whiteboard for AI](https://terraboard.app/mcp-whiteboard/): the MCP server for Claude, Codex and Antigravity.
+- [Linux](https://terraboard.app/linux/) and [Android](https://terraboard.app/android/) downloads.
+- [Pricing](https://terraboard.app/pricing/), [terms of use](https://terraboard.app/terms/), [refund policy](https://terraboard.app/refunds/) and [withdraw from contract](https://terraboard.app/withdraw/) within 14 days
+- [Privacy policy](https://terraboard.app/privacy/)
+- [What's new](https://github.com/AntonRylin/terra-board/releases)
+- [Community on Reddit](https://www.reddit.com/r/TerraBoard/) and [Discord](https://discord.com/invite/kfTbsN7eF7)
