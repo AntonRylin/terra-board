@@ -1,8 +1,17 @@
 # Terra Board
 
-A free infinite-canvas whiteboard for Windows, Mac and Linux, with apps for iPhone, iPad and Android and a version in the browser. A local-first alternative to Miro, Microsoft Whiteboard, Milanote and Apple Freeform: on your computer it works offline, with no account and no board limit, and your boards stay files on your own disk. Turn on Terra Cloud when you want your boards on every device or want to edit them live with other people.
+Terra Board is a free infinite whiteboard for Windows, Mac and Linux. Keep unlimited boards as local files, work offline without an account, or sign in to Terra Cloud to sync and collaborate. You can also use Terra Board on iPhone, iPad, Android and the web.
 
-**Website:** <https://terraboard.app/>
+## Get started
+
+- **[Try a guest board in your browser](https://app.terraboard.app/)** without signing up. Guest work stays in that browser. [How guest boards work](https://terraboard.app/free-online-whiteboard/)
+- **[Work offline](https://terraboard.app/offline-whiteboard/)** on desktop. Find your local files and learn which features need a connection.
+- **[Share a board with your team](https://terraboard.app/collaborative-whiteboard/)** through Terra Cloud. Invite viewers or editors and follow live cursors. Everyone signs in to collaborate.
+- **[Connect Claude or Codex](https://terraboard.app/mcp-whiteboard/)** to the optional desktop MCP server to search notes and edit diagrams.
+
+Comparing tools? See how Terra Board works as an alternative to [Miro](https://terraboard.app/free-miro-alternative/), [Microsoft Whiteboard](https://terraboard.app/microsoft-whiteboard-alternative/), [Milanote](https://terraboard.app/milanote-alternative/) and [Apple Freeform](https://terraboard.app/freeform-alternative/).
+
+[Terra Board website](https://terraboard.app/)
 
 ![A board in Terra Board with notes, a task table, a checklist and a photo](https://terraboard.app/img/og-image.png)
 
@@ -22,10 +31,10 @@ A free infinite-canvas whiteboard for Windows, Mac and Linux, with apps for iPho
 - **Linux (beta):** .deb and AppImage on the [Linux page](https://terraboard.app/linux/)
 - **iPhone and iPad:** [App Store](https://apps.apple.com/app/id6829900284)
 - **Android (closed testing, anyone can join):** step by step on the [Android page](https://terraboard.app/android/)
-- **Browser:** <https://app.terraboard.app/> with a free Terra Cloud account
+- **Browser** — [open Terra Board](https://app.terraboard.app/) as a guest or sign in for your cloud boards.
 - **All versions and what changed:** [Releases](https://github.com/AntonRylin/terra-board/releases)
 
-The desktop apps update themselves from the releases here. The phone apps and the browser version work with your Terra Cloud boards, so they ask you to sign in.
+The desktop apps update themselves from the releases here. Sign in on a phone or tablet to open your Terra Cloud boards.
 
 > Windows may show a SmartScreen warning because the installer isn't code-signed yet. Click **More info → Run anyway**.
 
