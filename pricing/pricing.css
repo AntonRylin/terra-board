@@ -1,0 +1,798 @@
+/* The plans page, and the payment and thanks pages, on top of ../style.css. */
+[hidden] {
+  display: none !important;
+}
+button.button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.button.secondary {
+  border: 1px solid var(--line);
+}
+button.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.text-button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The plans page: white cards on the board's soft gray and one blue (the owner's pick). Every
+   colour is one of the app's own: Soft gray (src/board-ground.ts), the Blue accent
+   (src/appearance.ts), the tile gray and the surfaces of src/styles.css. Change them here;
+   nothing else on the page names a colour. */
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.plans-page {
+  --bg: #f0f0ee;
+  --chip: #e2e2df;
+  --lift: #ffffff;
+  --card: #ffffff;
+  --card-ink: #141414;
+  --card-muted: #5c5c57;
+  --card-edge: #e6e6e3;
+  --muted: #5c5c57;
+  --line: #dcdcd8;
+  --wrap: 1240px;
+  font-family: Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  .plans-page {
+    --bg: #000000;
+    --chip: #1c1c1c;
+    --lift: #3a3a3a;
+    --card: #141414;
+    --card-ink: #f2f2ef;
+    --card-muted: #b5b5b0;
+    --card-edge: #2b2b2b;
+    --muted: #9a9a96;
+    --line: #262626;
+  }
+}
+.plans-page :is(h1, h2) {
+  font-family: inherit;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.plans-page :focus-visible {
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.plans-page .button:focus-visible,
+.toggle button:focus-visible {
+  border-radius: 999px;
+}
+
+/* Header: the links move into a menu on a phone */
+.plans-page .site-header {
+  border: 0;
+}
+.plans-page .site-header .wrap {
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 72px;
+}
+.plans-page .brand {
+  margin-right: auto;
+  white-space: nowrap;
+}
+.plans-page .site-nav {
+  display: none;
+}
+.plans-page .site-nav [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.plans-page .get {
+  min-height: 44px;
+  padding: 0 14px;
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.menu {
+  position: relative;
+}
+.menu summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--chip);
+  cursor: pointer;
+  list-style: none;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.menu svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+}
+.menu nav {
+  position: absolute;
+  z-index: 5;
+  top: 52px;
+  right: 0;
+  display: grid;
+  width: 230px;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
+}
+.menu a {
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.menu a:hover {
+  background: var(--chip);
+}
+.menu [aria-current] {
+  font-weight: 600;
+}
+
+.price-head {
+  display: grid;
+  gap: 26px;
+  padding: 34px 0 32px;
+}
+.price-head h1 {
+  margin: 0;
+  font-size: clamp(2.35rem, 3.8vw, 3.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.price-head .lead {
+  max-width: 43em;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.toggle {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--chip);
+  white-space: nowrap;
+}
+.toggle button {
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle button:hover {
+  color: var(--ink);
+}
+.toggle button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: 5px auto 5px 5px;
+  width: calc(50% - 5px);
+  border-radius: inherit;
+  background: var(--lift);
+  box-shadow: 0 2px 6px #0001;
+  z-index: -1;
+}
+.toggle:has([data-period='year'][aria-pressed='true'])::before {
+  transform: translateX(100%);
+}
+@media (max-width: 420px) {
+  .toggle button { font-size: 0.86rem; padding-inline: 0; }
+}
+
+.yours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 16px;
+  padding: 22px 24px;
+  border-radius: 28px;
+  background: var(--chip);
+}
+.yours h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.yours p {
+  margin: 4px 0 0;
+}
+.yours-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.page-note {
+  margin: 0 0 16px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+}
+.page-note.bad {
+  background: var(--note);
+  color: var(--note-ink);
+}
+
+/* The three cards, all the same size */
+.plans {
+  display: grid;
+  gap: 14px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 14px;
+  border-radius: 28px;
+  color: var(--card-ink);
+}
+.plan,
+.compare thead th::before {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+.plan.pro,
+.compare thead .pro::before {
+  box-shadow: inset 0 0 0 2.5px var(--accent);
+}
+.plan h2 {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.plan .who {
+  margin: 6px 0 20px;
+  color: var(--card-muted);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  line-height: 0.95;
+}
+.price span {
+  font-size: clamp(3.35rem, 5vw, 4.3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.price small {
+  color: var(--card-muted);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.per {
+  margin: 8px 0 20px;
+  color: var(--card-muted);
+  font-size: 1rem;
+}
+.free .per {
+  color: inherit;
+  font-weight: 600;
+}
+.offer {
+  margin: -8px 0 20px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.plan .button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  font-size: 1.06rem;
+}
+.pro .button {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.plan ul {
+  display: grid;
+  gap: 11px;
+  margin: 22px 0 0;
+  padding: 0;
+  line-height: 1.45;
+  list-style: none;
+}
+.plan li {
+  position: relative;
+  padding-left: 30px;
+}
+.plan li b {
+  font-weight: 650;
+}
+.plan li::before,
+.ck {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 7px;
+  border: solid;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.plan li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 3px;
+}
+.not {
+  margin: 16px 0 0;
+  color: var(--card-muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.pic {
+  display: block;
+  margin: auto -10px 0;
+  padding-top: 28px;
+}
+.pic img {
+  outline: 1px solid var(--card-edge);
+  outline-offset: -1px;
+  width: 100%;
+  aspect-ratio: 2;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.under {
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+.under + .under {
+  margin-top: 0;
+}
+#soon {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fair {
+  display: grid;
+  gap: 20px 32px;
+  margin: 56px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  list-style: none;
+}
+.fair b {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.compare,
+.paying {
+  padding-top: 80px;
+}
+.compare h2,
+.paying h2 {
+  margin: 0 0 28px;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.compare .table-wrap {
+  margin: 0;
+  overflow: visible;
+}
+.compare table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 1rem;
+}
+.compare :is(th, td) {
+  padding: 17px 24px;
+  border: 0;
+  font-weight: 400;
+}
+.compare thead th {
+  position: relative;
+  z-index: 0;
+  color: var(--card-ink);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.compare thead th::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 8px 0 0;
+  border-radius: 24px;
+}
+.compare thead th:last-child::before {
+  right: 0;
+}
+.compare tbody th {
+  padding-left: 0;
+  color: var(--muted);
+}
+.compare tr.group th {
+  padding: 44px 0 12px;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 650;
+}
+.compare tbody tr:not(.group) > * {
+  border-top: 1px solid var(--line);
+}
+.no {
+  color: var(--muted);
+}
+.paying details {
+  border-top: 1px solid var(--line);
+}
+.paying details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.paying summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+.paying summary::-webkit-details-marker {
+  display: none;
+}
+.paying summary::after {
+  content: '';
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: -5px 6px 0 0;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.paying [open] summary::after {
+  transform: translateY(5px) rotate(225deg);
+}
+.paying details p {
+  max-width: 68ch;
+  margin: 0;
+  padding: 0 24px 24px 0;
+  color: var(--muted);
+}
+.plans-page .site-footer {
+  border: 0;
+}
+
+/* On a phone each row's name stands above its three values */
+@media (max-width: 759px) {
+  .compare :is(table, thead, tbody) {
+    display: block;
+  }
+  .compare tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .compare thead td {
+    display: none;
+  }
+  .compare thead th {
+    padding: 12px;
+    font-size: 1.2rem;
+  }
+  .compare thead th::before {
+    border-radius: 18px;
+  }
+  .compare tbody th {
+    grid-column: 1 / -1;
+    padding: 14px 0 2px;
+  }
+  .compare tbody tr:not(.group) > td {
+    padding: 2px 8px 14px 12px;
+    border-top: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+}
+@media (min-width: 760px) {
+  .plans-page .site-header .wrap {
+    gap: 28px;
+  }
+  .plans-page .site-nav {
+    display: flex;
+    gap: 28px;
+    font-size: 1rem;
+  }
+  .plans-page .get {
+    padding: 0 20px;
+  }
+  .menu {
+    display: none;
+  }
+  .fair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .compare table {
+    table-layout: fixed;
+  }
+  .compare thead td {
+    width: 31%;
+  }
+}
+@media (min-width: 1000px) {
+  .price-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+  }
+  .toggle button {
+    padding: 0 22px;
+  }
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .per {
+    min-height: 2lh;
+  }
+  .plan {
+    padding: 34px 30px 16px;
+    border-radius: 32px;
+  }
+  .pic {
+    margin-inline: -14px;
+  }
+  .yours {
+    padding: 24px 32px;
+  }
+  .fair {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 88px;
+  }
+  .compare,
+  .paying {
+    padding-top: 128px;
+  }
+  .paying {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 48px;
+  }
+}
+@media (min-width: 760px) and (max-width: 999px) {
+  .toggle {
+    justify-self: start;
+  }
+  .toggle button {
+    padding: 0 22px;
+  }
+}
+/* Narrow cards: room for two lines in all three, so prices and buttons stay level */
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .plan :is(.who, .per) {
+    min-height: 3em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle::before {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .plan, .price-head > div {
+    animation: plan-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .plan.free { animation-delay: 60ms; }
+  .plan.basic { animation-delay: 110ms; }
+  .plan.pro { animation-delay: 160ms; }
+  .plan .button { transition: transform 180ms ease-out; }
+  .plan .button:not(:disabled):hover { transform: translateY(-2px); }
+  .plan .button:not(:disabled):active { transform: scale(0.98); }
+  @keyframes plan-rise {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  .amt.go {
+    animation: price 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes price {
+    from {
+      transform: translateY(0.28em);
+      opacity: 0.2;
+    }
+  }
+}
+
+/* Signing in, and confirming a change of plan */
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 26px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+dialog h2 {
+  margin: 0 36px 8px 0;
+  font-size: 1.4rem;
+}
+dialog form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+dialog input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+#code {
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+}
+dialog .button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+.providers {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.providers .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.providers svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.dialog-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialog-x:hover {
+  color: var(--ink);
+}
+.dialog-do {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+#sign-status {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+/* Payment and thanks */
+.one-thing {
+  max-width: 36em;
+  padding-top: 88px;
+  text-align: center;
+}
+.one-thing h1 {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+}
+.one-thing .doing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.one-thing .doing .button {
+  min-height: 52px;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+}
+.one-thing .seller {
+  margin-top: 40px;
+}
+.test-shop {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--note);
+  color: var(--note-ink);
+  font-weight: 600;
+  text-align: center;
+}
+@media (max-width: 350px) {
+  .plans-page .get {
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+}
+/* The plan an Upgrade button in the app asked for. */
+.plan.asked {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}

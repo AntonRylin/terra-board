@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-shop="sandbox">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment – Terra Board</title>
+<meta name="description" content="The payment page for Terra Board plans.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../../style.css?v=2026-12-17">
+<link rel="stylesheet" href="../../pricing/pricing.css?v=2026-12-19b">
+<link rel="stylesheet" href="../checkout.css?v=2026-12-19b">
+<link rel="stylesheet" href="../../plan-motion.css?v=1">
+<script type="module" src="../checkout.js?v=2026-12-21e"></script>
+</head>
+<body class="plans-page pay" data-step="1">
+<a class="skip" href="#main">Skip to content</a>
+<p class="test-shop">Test shop: test money only, no real payment.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="30" height="30">Terra Board</a>
+    <a class="back" href="../../pricing/">Back to the plans</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap area">
+    <div id="say">
+      <h1 id="title" role="status">Payment</h1>
+      <p class="lead" id="text"><noscript>This page needs JavaScript to open the payment.</noscript></p>
+      <div class="doing">
+        <button type="button" class="button" id="again" hidden>Try again</button>
+        <a class="button secondary" href="../../pricing/">See the plans</a>
+      </div>
+    </div>
+    <div id="pay" inert>
+      <ol class="stages">
+        <li id="stage-1">1. Your plan</li>
+        <li id="stage-2">2. Payment</li>
+      </ol>
+      <h1 id="head" tabindex="-1"><span class="wide">Your plan and payment</span><span class="first">Check your plan</span><span class="second">Payment</span></h1>
+      <div class="mini">
+        <div>
+          <p class="name" data-k="both"></p>
+          <a href="#plan">Back to your plan</a>
+        </div>
+        <p class="amount"><span data-k="total"></span><small data-k="included"></small></p>
+      </div>
+      <div class="cols">
+        <section class="box order" aria-label="Your plan">
+          <div class="order-head">
+            <h2 data-k="name"></h2>
+            <a href="../../pricing/">Change plan</a>
+          </div>
+          <p class="what" data-k="what"></p>
+          <p class="who" id="who">For the account <b id="email"></b></p>
+          <p class="big"><span data-k="price"></span><small data-k="small"></small></p>
+          <dl class="sum">
+            <div><dt data-k="subName"></dt><dd data-k="sub"></dd></div>
+            <div><dt data-k="taxName"></dt><dd data-k="tax"></dd></div>
+            <div class="total"><dt>You pay today</dt><dd data-k="total"></dd></div>
+          </dl>
+          <p class="then" data-k="renew"></p>
+          <p class="mind" id="start"></p>
+          <button type="button" class="button" id="go">Continue to payment</button>
+        </section>
+        <section class="box form-box" aria-label="Payment">
+          <div id="form">
+            <div class="place" id="place" hidden>
+              <label>Country<select id="country" autocomplete="country"></select></label>
+              <label id="zip-box"><span id="zip-name">Postcode</span><input id="zip" autocomplete="postal-code" maxlength="12"></label>
+              <p id="place-say" role="status"></p>
+            </div>
+            <div id="card"><div class="pay-frame"></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="legal">Paddle.com, our online reseller, takes the payment and sends your receipt. <span><a href="../../terms/">Terms</a> · <a href="../../refunds/">Refunds</a> · <a href="../../privacy/">Privacy</a></span></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Terra Board by Social Artworks</p>
+    <nav aria-label="Footer">
+      <a href="../../">Home</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="mailto:support@terraboard.app">Contact</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../refunds/">Refunds</a>
+      <a href="../../withdraw/">Withdraw from contract</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../impressum/">Impressum</a>
+      <a href="../../licenses/">Licenses</a>
+      <a href="mailto:support@terraboard.app">Report a problem or illegal content: support@terraboard.app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

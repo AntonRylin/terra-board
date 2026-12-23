@@ -1,0 +1,41 @@
+/* Keep the selected action in place, including a wrapped price on narrow screens. */
+.plans-page button.button[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  opacity: 1;
+}
+.button[aria-busy="true"] > span { visibility: hidden; }
+.button[aria-busy="true"] .plan-motion {
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 26px;
+  margin: auto;
+}
+#change h2 { margin-right: 0; }
+#change .dialog-do { align-items: stretch; }
+#change .button { padding-inline: 14px; }
+#change.result { text-align: center; }
+#change.result p { color: var(--muted); }
+#change.confirmed > .plan-motion {
+  width: 58px;
+  height: 58px;
+  margin: 8px auto 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #change[open] { animation: plan-enter 200ms ease-out both; }
+  #change.confirmed h2 { animation: plan-enter 420ms ease-out both; }
+  #change.confirmed p { animation: plan-enter 420ms 90ms ease-out both; }
+  #change.confirmed .dialog-do { animation: plan-settle 460ms 110ms ease-out both; }
+}
+@media (max-width: 390px) {
+  #change .dialog-do { flex-direction: column-reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button[aria-busy="true"]::after {
+    content: 'Checking…';
+    position: absolute;
+    font-size: 15px;
+  }
+  .button[aria-busy="true"] .plan-motion { display: none; }
+}

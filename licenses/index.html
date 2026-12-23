@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-party licenses – Terra Board</title>
+<meta name="description" content="The fonts, open-source libraries, AI models and pictures that the Terra Board apps use, with their licenses.">
+<link rel="canonical" href="https://terraboard.app/licenses/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terra Board">
+<meta property="og:title" content="Third-party licenses – Terra Board">
+<meta property="og:url" content="https://terraboard.app/licenses/">
+<meta property="og:image" content="https://terraboard.app/img/og-image.png">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="../style.css?v=2026-12-17">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="30" height="30">Terra Board</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="https://github.com/AntonRylin/terra-board">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap article">
+    <h1>Third-party licenses</h1>
+    <p class="lead" style="margin-left:0">Terra Board is built with the work of many others. This page lists the fonts, libraries, AI models and pictures the apps for Windows, Mac, Linux, iPhone, iPad and Android use, and the license of each. On a computer, Settings → About → Open-source licenses lists every package with its version.</p>
+    <p class="checked">Last updated: 19 December 2026</p>
+    <p>Terra Board itself is © Anton Rylin. All rights reserved; its source code is not public.</p>
+
+    <h2 id="fonts">Fonts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Font</th><th scope="col">Copyright</th><th scope="col">License</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inter (the app's text font)</td><td>Copyright 2016 The Inter Project Authors (<a href="https://github.com/rsms/inter">github.com/rsms/inter</a>)</td><td rowspan="2"><a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License 1.1</a>. The full text ships with the apps.</td></tr>
+          <tr><td>Caveat (the handwriting font, "Terra Hand")</td><td>Copyright 2014 The Caveat Project Authors (<a href="https://github.com/googlefonts/caveat">github.com/googlefonts/caveat</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fonts that people add to their own boards are theirs to license; see the <a href="../terms/#responsibility">terms of use</a>.</p>
+
+    <h2 id="libraries">Main libraries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Software</th><th scope="col">License</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Electron and Chromium (desktop apps)</td><td>MIT; Chromium under BSD-3-Clause and the licenses listed in <code>LICENSES.chromium.html</code> in the app folder</td></tr>
+          <tr><td>Capacitor (iPhone, iPad and Android apps)</td><td>MIT</td></tr>
+          <tr><td>AndroidX libraries (Android app)</td><td>Apache License 2.0</td></tr>
+          <tr><td>React, PixiJS, Zod, rbush, fflate, pdf-lib, icojs, koffi, qrcode-generator, buffer, @noble/ciphers and @noble/hashes, supabase-js, electron-updater, the Model Context Protocol SDK, onnxruntime-node</td><td>MIT</td></tr>
+          <tr><td>PDF.js (pdfjs-dist), docx-preview, SQLite Wasm, PGlite, sharp, TypeScript</td><td>Apache License 2.0</td></tr>
+          <tr><td>libvips (inside sharp, kept as a separate replaceable library)</td><td>GNU LGPL 3.0 or later; source at <a href="https://github.com/libvips/libvips">github.com/libvips/libvips</a></td></tr>
+          <tr><td>DOMPurify</td><td>Apache License 2.0 (dual-licensed with MPL 2.0)</td></tr>
+          <tr><td>Lucide icons (lucide-react), including the icons in our emails</td><td>ISC, with parts from Feather under MIT</td></tr>
+          <tr><td>semver</td><td>ISC</td></tr>
+          <tr><td>tslib</td><td>0BSD</td></tr>
+          <tr><td>highlight.js (Code highlighting extension)</td><td>BSD-3-Clause</td></tr>
+          <tr><td>OKLab colour conversion, by Björn Ottosson (how colours and gradients are mixed)</td><td>MIT. Copyright (c) 2020 Björn Ottosson. The full text ships with the apps.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="extensions">Extensions and AI models</h2>
+    <p>Extensions are optional and installed by you on a computer. Their AI models run on your computer.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Extension</th><th scope="col">Software and models</th><th scope="col">License</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Speech to text</td><td>whisper.cpp; Whisper model weights by OpenAI; libgomp</td><td>MIT; libgomp under GPL 3.0 with the GCC Runtime Library Exception</td></tr>
+          <tr><td>Semantic search</td><td>llama.cpp (© The ggml authors), LLVM OpenMP; EmbeddingGemma 300M</td><td>MIT; Apache 2.0 with LLVM exception. EmbeddingGemma is provided under and subject to the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>, including the <a href="https://ai.google.dev/gemma/prohibited_use_policy">Gemma Prohibited Use Policy</a></td></tr>
+          <tr><td>Translation</td><td>llama.cpp; TranslateGemma 4B</td><td>MIT. TranslateGemma is provided under and subject to the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>, including the <a href="https://ai.google.dev/gemma/prohibited_use_policy">Gemma Prohibited Use Policy</a></td></tr>
+          <tr><td>Image descriptions</td><td>llama.cpp; Qwen3-VL 2B Instruct</td><td>MIT; Apache License 2.0</td></tr>
+          <tr><td>Background removal</td><td>U²-Net model (converted by rembg); ONNX Runtime; Microsoft Visual C++ runtime</td><td>Apache License 2.0; MIT; Microsoft's redistributable terms</td></tr>
+          <tr><td>Office files</td><td>LibreOffice, downloaded from The Document Foundation when needed</td><td>Mozilla Public License 2.0. LibreOffice is a trademark of The Document Foundation</td></tr>
+          <tr><td>Unofficial Telegram client</td><td>TDLib (© Aliaksei Levin, Arseny Smirnov)</td><td>Boost Software License 1.0. Not affiliated with Telegram</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="pictures">Pictures</h2>
+    <ul class="plain-list">
+      <li>Space photos on the Welcome board, the sample boards and this website: NASA, public domain (Aurora Australis from the ISS, ISS Expedition 23 crew; The Blue Marble, Apollo 17 crew; Earthrise, Bill Anders; Saturn at equinox and Saturn from Cassini, NASA/JPL/Space Science Institute; Bruce McCandless II on a spacewalk; Curiosity at Namib Dune, NASA/JPL-Caltech/MSSS; Pillars of Creation, NASA, ESA, CSA, STScI). NASA does not endorse Terra Board.</li>
+      <li>Board icons and photos on sample boards and this website, all public domain or CC0, via Wikimedia Commons unless noted: dice (Peng, modified by Darkone); Vienna Palace of Justice (Gugerell); Lisbon tram on Rua Paiva de Andrade (wampile); Plaza Mayor, Madrid (Zarateman); Lisbon trams at Estrela and at the Sé (Jan Helebrant); Alfama at sunset (Isabel Gutierrez) and the old town with the castle (KafleG), both from the WordPress Photo Directory; grey cat (Pixnio); sleeping kitten (Pixabay).</li>
+      <li>Sports-car pictures on the board at the top of this website: made by us with Google Gemini; they show no real car model.</li>
+      <li>Map on the Iceland board pictured on this website: © OpenStreetMap contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a>.</li>
+      <li>Emoji are drawn by your device's own emoji font; the apps don't ship emoji images.</li>
+      <li>"Download on the App Store" badge: Apple Inc., used under Apple's marketing guidelines.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>If you think something is missing or wrongly credited here, write to <a href="mailto:support@terraboard.app">support@terraboard.app</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Terra Board by Social Artworks</p>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="mailto:support@terraboard.app">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../impressum/">Impressum</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refunds/">Refunds</a>
+      <a href="../withdraw/">Withdraw from contract</a>
+      <a href="mailto:support@terraboard.app">Report a problem or illegal content: support@terraboard.app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

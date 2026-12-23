@@ -1,0 +1,82 @@
+# Terra Board
+
+> Terra Board is a free infinite whiteboard for notes, drawings, images and PDFs. Use unlimited local boards offline on Windows, macOS and Linux, or start a guest board in your browser without signing up. Sign in to Terra Cloud to sync or collaborate in real time. The desktop app includes an optional MCP server for Claude and Codex.
+
+Terra Board is a free alternative to Miro, Microsoft Whiteboard, Milanote, FigJam and Apple Freeform. Plan a project with Kanban cards, sketch a diagram beside a PDF or collect a semester of notes on one canvas. Keep your boards as files on your computer. When you choose to share one, invite people to view or edit it on desktop, iPhone, iPad, Android or the web.
+
+Website: https://terraboard.app/ · By Social Artworks, Austria (EU)
+
+## Why people choose Terra Board
+
+- **Free desktop whiteboard.** No board limit, no ads and no subscription needed to create, edit or keep your local boards.
+- **Offline and private:** boards are files on your own computer and open without internet. No account needed on Windows, Mac and Linux.
+- **Everything on one board:** sticky notes, text, shapes and diagrams, frames, arrows, checklists, tables, Kanban boards, freehand pen and highlighter, images, videos, PDFs, voice messages, code and live web pages.
+- **Windows apps right on the board:** put the window of a Windows app on a board and use it there, and keep live folders (Desktop, Downloads, any folder) on the board with their real icons and thumbnails (Windows and Linux).
+- **Live widgets:** clock, calendar, countdown, timer, poll, yes-or-no vote and rotation (who's next), live for everyone on a shared board.
+- **Connects to Claude and Codex:** a built-in MCP server lets Claude, Claude Code, Codex, Antigravity and other MCP apps read, search and edit your boards, and build notes, tables, diagrams, Kanban boards and designed pages on your canvas. Ask AI puts Claude Code, Codex or a local Ollama model right on the board.
+- **Work together:** share a board, see everyone's cursors and changes live, give people view or edit access, and organise boards in team spaces.
+- **History:** Ctrl+H shows up to 30 days of changes and brings back deleted notes, pictures and other objects, and deleted boards wait in the Archive.
+- **Fast:** a desktop app drawn on the GPU, with no waiting for a server.
+- **Made with its community:** users talk directly with the developer on Discord and Reddit, and many features come from their requests. New versions come out often, so ideas and fixes reach the app fast.
+
+## Using Claude and Codex with Terra Board
+
+- **Can Claude read and edit Terra Board boards?** Yes. In Terra Board for Windows, Mac or Linux, open Settings → MCP and press the Claude card. It connects Claude Desktop and Claude Code.
+- **Can Codex?** Yes, press the Codex card in the same place. Antigravity has its own card, and other MCP apps can copy the configuration.
+- **What they can do:** read and search every board, add and change notes, lists, tables, Kanban cards, diagrams and arrows, delete objects, and create and organise boards. What they change can be undone.
+- **From inside the app:** Ask AI puts a question bar on the board for Claude Code, Codex or a local Ollama model.
+- **Control:** the connection is off until you turn it on, and it is free. Your AI app has its own plans.
+- **Coming soon:** a Terra Board connector for Claude, so Claude in the browser and on phones can read and edit your Terra Cloud boards. Not available yet: https://terraboard.app/claude/
+- Details: https://terraboard.app/mcp-whiteboard/
+
+## Platforms
+
+- **Windows** 10 and 11: free installer at https://terraboard.app/, updates itself.
+- **macOS** on a Mac with Apple Silicon (M1 or later).
+- **Linux (beta):** .deb for Ubuntu and Debian, AppImage for other distributions: https://terraboard.app/linux/
+- **iPhone and iPad:** https://apps.apple.com/app/id6829900284
+- **Android:** in testing on Google Play; anyone can join from https://terraboard.app/android/
+- **Browser:** start without an account at https://app.terraboard.app/. Guest boards stay in that browser until you sign in and save them to Terra Cloud.
+
+## What is free and what costs money?
+
+- **Free desktop app.** Unlimited local boards and all local board tools on macOS, Windows and Linux. Joining a shared board is free, even if the owner invites you to edit. Third-party AI services may charge separately.
+- **Optional Terra Cloud.** Pay only if you want to store your own boards in the cloud, sync across devices or host live collaboration. Terra Cloud is free until plans go on sale. The planned website prices below include VAT where applicable. App store prices may differ.
+- **Basic** costs €7.50 a month or €72 a year (€6 a month billed yearly). It includes 20 GB of storage, about 50 live board-hours a month and up to 5 editors and 10 viewers per board.
+- **Pro** costs €15 a month or €144 a year (€12 a month billed yearly). It includes 100 GB of storage, about 120 live board-hours a month and up to 15 editors and 35 viewers per board.
+- **Sharing.** The owner and invited people with their own paid plans do not count toward those guest limits. Guests without a paid plan use the owner’s live allowance. Paid members use their own.
+- **Uploads.** You can make up to 2,000 new uploads per UTC day on both Basic and Pro. The limit covers all boards you own, including collaborators’ uploads. Each upload also counts toward the uploader’s daily total at the board owner’s tier.
+- **Business** is available by agreement. See [current Terra Cloud pricing and limits](https://terraboard.app/pricing/).
+
+Existing accounts receive two months of Basic at launch. On a first website subscription during this period, the regular monthly or yearly price is charged immediately. All remaining free days are added once at the purchased tier, including Pro. This credit does not apply to Apple purchases.
+
+## More features
+
+- PDFs: read, reorder, rotate, extract and merge pages right on the board; turn pages into pictures.
+- Pictures: crop and filters; on Windows and Linux also background removal (free add-on) and copying text out of pictures and scanned PDFs.
+- Tables that work like a spreadsheet: typed columns, select, copy and paste cells.
+- Kanban boards with cards that open like an issue: description, checklists, people, sprint and version.
+- Voice messages (transcribed on Windows and Linux with a free add-on), and a teleprompter that scrolls while you record.
+- 41 diagram shapes with arrows that follow their outline.
+- Search across all boards; on Windows and Linux, free add-ons also find pictures by what they show.
+- Export a board as a `.canvas` file with all its media, or as PNG, JPG or PDF.
+
+## Pages
+
+- [Home](https://terraboard.app/): what Terra Board is, downloads for every platform.
+- [Best free whiteboard apps in 2026](https://terraboard.app/best-free-whiteboard-apps/): Terra Board, Miro, FigJam, Mural, Milanote, Excalidraw, tldraw, AFFiNE, Obsidian Canvas and Freeform compared.
+- [Free Miro alternative](https://terraboard.app/free-miro-alternative/)
+- [Microsoft Whiteboard alternative](https://terraboard.app/microsoft-whiteboard-alternative/): for people whose Microsoft Whiteboard app was retired in 2026.
+- [Milanote alternative](https://terraboard.app/milanote-alternative/): no item limit.
+- [Freeform alternative for Windows and Android](https://terraboard.app/freeform-alternative/)
+- [Free online whiteboard](https://terraboard.app/free-online-whiteboard/): start a guest board without signing up.
+- [Collaborative whiteboard](https://terraboard.app/collaborative-whiteboard/): invite a team, choose permissions and work together live.
+- [Offline whiteboard](https://terraboard.app/offline-whiteboard/): a free whiteboard that works without internet.
+- [Whiteboard for AI](https://terraboard.app/mcp-whiteboard/): connect Claude, Claude Code, Codex and Antigravity to read and edit your boards.
+- [Terra Board in Claude](https://terraboard.app/claude/): the connector for Claude in the browser and on phones (coming soon).
+- [Terra Board in ChatGPT](https://terraboard.app/chatgpt/): the connector for ChatGPT and Codex (coming soon).
+- [Linux](https://terraboard.app/linux/) and [Android](https://terraboard.app/android/) downloads.
+- [Pricing](https://terraboard.app/pricing/), [terms of use](https://terraboard.app/terms/), [refund policy](https://terraboard.app/refunds/) and [withdraw from contract](https://terraboard.app/withdraw/) within 14 days
+- [Privacy policy](https://terraboard.app/privacy/)
+- [What's new](https://github.com/AntonRylin/terra-board/releases)
+- [Community on Reddit](https://www.reddit.com/r/TerraBoard/) and [Discord](https://discord.com/invite/kfTbsN7eF7)
