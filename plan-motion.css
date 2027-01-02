@@ -1,0 +1,80 @@
+/* Match src/startup.css and the easing of the desktop purchase welcome. */
+.plan-motion {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.plan-motion line:nth-child(2) { --i: 1; }
+.plan-motion line:nth-child(3) { --i: 2; }
+.plan-motion line:nth-child(4) { --i: 3; }
+/* Leave the footer below the first screen. Balance the header and test banner
+   with the same space below the loading mark, including on short screens. */
+.pay:not(.ready) .area:has(#say:not(.recovery)),
+main:has(> .one-thing) {
+  --top: 64px;
+  min-height: calc(100vh - var(--top));
+  min-height: calc(100svh - var(--top));
+  display: grid;
+  align-items: center;
+  padding-block: 36px calc(36px + var(--top));
+}
+.pay:not(.ready) .area:has(#say:not(.recovery)) {
+  --top: 72px;
+  grid-template-rows: minmax(200px, 1fr) minmax(var(--top), auto);
+  padding-block: 0;
+}
+.pay:not(.ready) #say:not(.recovery) ~ .legal {
+  align-self: end;
+  text-align: center;
+  margin: 0;
+  padding: 16px 0 max(24px, env(safe-area-inset-bottom));
+}
+.pay:not(.ready) .legal span { white-space: normal; }
+.pay:not(.ready):has(.test-shop) .area:has(#say:not(.recovery)) { --top: 114px; }
+@media (max-width: 430px) {
+  /* The test notice wraps to two lines. */
+  .pay:not(.ready):has(.test-shop) .area:has(#say:not(.recovery)) { --top: 140px; }
+}
+.one-thing { width: 100%; padding-top: 0; }
+#say:not(.recovery) { margin: 0 auto; padding: 0; text-align: center; }
+#say:not(.recovery) .doing,
+.pay:not(.ready):has(#say:not(.recovery)) .back,
+#say.opening .lead,
+.one-thing.pending .doing,
+.one-thing.pending .lead { display: none; }
+#say.opening h1, .one-thing.pending h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  color: var(--muted);
+}
+.page-note .plan-motion {
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  margin: 0 12px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-motion line {
+    stroke-dasharray: 1;
+    animation: plan-draw 620ms ease-out calc(var(--i, 0) * 120ms) both,
+      plan-wait 1.2s linear calc(1100ms + var(--i, 0) * 300ms) infinite;
+  }
+  .confirmed .plan-motion line { animation: none; }
+  .confirmed .plan-motion { animation: plan-spin 3s cubic-bezier(.2,.7,.1,1) both; }
+  .confirmed h1 { animation: plan-enter 420ms ease-out both; }
+  .confirmed .lead { animation: plan-enter 420ms 90ms ease-out both; }
+  .confirmed .doing { animation: plan-settle 460ms 110ms ease-out both; }
+}
+@keyframes plan-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plan-wait { 0% { opacity: 1; } 75%, 100% { opacity: .18; } }
+@keyframes plan-spin { from { transform: rotate(-1080deg); } to { transform: none; } }
+@keyframes plan-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes plan-settle { 45% { transform: scale(1.025); } }

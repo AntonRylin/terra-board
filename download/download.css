@@ -1,0 +1,346 @@
+/* The Download page, on top of site.css: one big card for the visitor's own device, then a tile for each other one. */
+.download *,
+.download *::before {
+  box-sizing: border-box;
+}
+/* "Skip to content" stops below the menu. */
+.download {
+  scroll-margin-top: 88px;
+  padding-block: 20px 96px;
+}
+.download h1 {
+  margin: 0;
+  font: 680 clamp(40px, 5vw, 64px) / 1.05 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.big {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 460px;
+  border-radius: 32px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.big::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+.big-text {
+  display: flex;
+  flex-direction: column;
+  padding: 56px 0 48px 56px;
+}
+.mine {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.download .sub {
+  max-width: none;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: balance;
+}
+.big .button {
+  height: 56px;
+  margin-top: 32px;
+  padding: 0 30px;
+  font-size: 17px;
+}
+.ver {
+  margin: auto 0 0;
+  padding-top: 28px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.ver a,
+.good a {
+  color: var(--ink);
+}
+.big-badge {
+  margin-top: 32px;
+}
+.big-badge img {
+  height: 56px;
+}
+.pic {
+  position: relative;
+}
+.pic img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.screen {
+  top: 56px;
+  left: 48px;
+  width: 900px;
+  border-radius: 18px 0 0 0;
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+}
+.phone {
+  top: 48px;
+  left: 50%;
+  width: 270px;
+  translate: -50% 0;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 7px #000,
+    0 0 0 8px rgb(128 128 128 / 55%),
+    0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.tile {
+  display: flex;
+  grid-column: span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 216px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--panel);
+}
+.tile h2 {
+  margin: 16px 0 4px;
+  font: 650 21px/1.2 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.tile p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tag {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 12px/1.55 var(--font-ui);
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-top: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 11%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    scale 160ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 160ms ease;
+}
+@media (prefers-color-scheme: light) {
+  .pill {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}
+.pill:hover {
+  scale: 1.035;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.pill:active {
+  scale: 0.96;
+}
+.tile .store-badge {
+  margin-top: auto;
+}
+.tile .store-badge img {
+  height: 40px;
+}
+.good {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 64px;
+}
+.good b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.good p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* The first two tiles: one row, side by side */
+@media (min-width: 761px) {
+  .wide-tile {
+    display: grid;
+    grid-column: span 3;
+    grid-template-columns: 28px 1fr auto;
+    gap: 0 20px;
+    align-items: center;
+    min-height: 0;
+    padding: 26px 28px;
+  }
+  .wide-tile h2 {
+    margin: 0 0 3px;
+  }
+  .wide-tile p,
+  .wide-tile .pill,
+  .wide-tile .store-badge {
+    margin: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .big-text {
+    padding-left: 36px;
+  }
+  .wide-tile {
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    padding: 24px;
+  }
+  .wide-tile > svg {
+    display: none;
+  }
+  .tile:not(.wide-tile) {
+    padding: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .download {
+    padding-block: 12px 64px;
+  }
+  .big {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    border-radius: 28px;
+  }
+  .big-text {
+    padding: 32px 24px 0;
+  }
+  .big .button {
+    justify-content: center;
+    width: 100%;
+    margin-top: 24px;
+  }
+  .big-badge {
+    margin-top: 24px;
+  }
+  .ver {
+    margin: 0;
+    padding-top: 16px;
+  }
+  .pic {
+    height: 230px;
+  }
+  .screen {
+    top: 28px;
+    left: 24px;
+    width: 560px;
+    border-radius: 14px 0 0 0;
+  }
+  :is([data-device='ios'], [data-device='android']) .pic {
+    height: 330px;
+  }
+  .phone {
+    top: 36px;
+    width: 250px;
+  }
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tile {
+    display: grid;
+    grid-column: auto;
+    grid-template-columns: 28px 1fr;
+    gap: 0 16px;
+    align-items: start;
+    min-height: 0;
+    padding: 22px;
+  }
+  .tile h2 {
+    margin: 0 0 3px;
+  }
+  .tile p {
+    margin: 0;
+  }
+  .tile .pill,
+  .tile .store-badge {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 16px;
+  }
+  .tile .pill {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+  .tile .store-badge img {
+    height: 44px;
+  }
+  .good {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+}
+@media (max-width: 350px) {
+  .big-text {
+    padding-inline: 20px;
+  }
+  .big .button {
+    padding: 0 12px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+/* The visitor's own device leads the card, and its tile would only say the same again. Windows without the
+   script. The rest is hidden here, whatever the layouts above make of it. */
+:root:is(:not([data-device]), [data-device='win']) :is(.mine, .phone):not([data-os='win']),
+:root:is(:not([data-device]), [data-device='win']) .tile[data-os='win'],
+[data-device='mac'] :is(.mine, .phone):not([data-os='mac']),
+[data-device='mac'] .tile[data-os='mac'],
+[data-device='linux'] :is(.mine, .phone):not([data-os='linux']),
+[data-device='linux'] .tile[data-os='linux'],
+[data-device='ios'] :is(.mine, .phone):not([data-os='ios']),
+[data-device='ios'] .tile[data-os='ios'],
+[data-device='android'] :is(.mine, .phone):not([data-os='android']),
+[data-device='android'] .tile[data-os='android'] {
+  display: none;
+}
+/* site.css shows the light or night picture with !important. */
+:root:is([data-device='ios'], [data-device='android']) .pic .screen {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}

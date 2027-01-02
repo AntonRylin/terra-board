@@ -1,0 +1,135 @@
+/* The page to support Terra Board, on top of ../pricing/pricing.css. */
+.support {
+  --rose: #d6457c;
+  /* The menu's own spring (menu.css). */
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .support { --rose: #f07fa8; }
+}
+.hello { max-width: 620px; margin: 0 auto 34px; text-align: center; }
+.hello h1 { margin: 0; font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -0.04em; }
+.hello .lead { margin: 14px auto 0; color: var(--muted); font-size: 1.1rem; text-wrap: balance; }
+.two .give {
+  border-radius: 28px;
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.two .give { display: flex; flex-direction: column; padding: 28px; }
+.two .give h2 { margin: 0 0 20px; font-size: 1.6rem; letter-spacing: -0.025em; }
+.two .card-pay .amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; }
+.two .card-pay .amounts span { height: 100%; font-size: 1.6rem; }
+
+.amounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.amounts label { display: block; cursor: pointer; }
+.amounts input { position: absolute; opacity: 0; }
+.amounts span {
+  display: grid;
+  place-content: center;
+  min-height: 64px;
+  border-radius: 18px;
+  background: var(--chip);
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  transition: box-shadow 0.18s, background 0.18s, transform 0.32s var(--spring);
+}
+.amounts label:hover span { background: color-mix(in srgb, var(--chip) 80%, var(--ink) 8%); }
+.amounts input:checked + span { background: var(--card); box-shadow: inset 0 0 0 2.5px var(--accent); }
+.amounts input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.give .button { width: 100%; margin-top: 16px; font-size: 1.08rem; min-height: 54px; padding: 12px 22px; box-sizing: border-box; }
+#pay svg { color: #f07fa8; fill: currentColor; }
+@media (prefers-color-scheme: dark) { #pay svg { color: #d6457c; } }
+.give .fine { margin: 14px 0 0; color: var(--card-muted); font-size: 0.92rem; text-align: center; text-wrap: balance; }
+
+.coins button { min-height: 42px; }
+.address { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 20px; }
+.qr { padding: 10px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--card-edge); }
+.qr svg { display: block; width: 100%; height: auto; }
+.net { margin: 0 0 4px; font-weight: 650; }
+.to code { display: block; padding: 0; background: none; color: var(--card-muted); font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; }
+.to .button { width: auto; margin-top: 12px; min-height: 44px; padding: 8px 16px; font-size: 0.95rem; }
+.to .button svg { width: 16px; height: 16px; }
+.gift { max-width: 520px; margin: 26px auto 0; color: var(--muted); font-size: 0.95rem; text-align: center; text-wrap: balance; }
+
+/* The switch's thumb follows the second button too (pricing.css knows only its own year). */
+.support .toggle::before { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.coins { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.coins button { padding-inline: 0; font-size: 0.95rem; }
+.coins::before { width: calc(25% - 2.5px); }
+.coins:has(:nth-child(2)[aria-pressed='true'])::before { transform: translateX(100%); }
+.coins:has(:nth-child(3)[aria-pressed='true'])::before { transform: translateX(200%); }
+.coins:has(:nth-child(4)[aria-pressed='true'])::before { transform: translateX(300%); }
+
+
+@media (max-width: 720px) {
+  .support:not(.thanks) { padding-top: 32px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .two .card-pay .amounts span { min-height: 76px; }
+}
+@media (max-width: 420px) {
+  .address { grid-template-columns: 118px minmax(0, 1fr); gap: 14px; }
+  .coins button { font-size: 0.84rem; }
+  .to .button { gap: 8px; padding-inline: 12px; font-size: 0.9rem; white-space: nowrap; }
+  .two .give { padding: 22px 18px; }
+}
+
+/* Motion. What can be pressed grows under the pointer and gives way when pressed. */
+.sky { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; pointer-events: none; }
+/* The big show is behind the words. */
+body:has(.thanks) .sky { z-index: -1; }
+.support .button { transition: transform 0.32s var(--spring), box-shadow 0.25s, background 0.18s; }
+@media (hover: hover) {
+  .amounts label:hover span { transform: translateY(-3px) scale(1.045); box-shadow: 0 14px 26px -16px rgb(0 0 0 / 45%); }
+  .amounts label:hover input:checked + span { box-shadow: inset 0 0 0 2.5px var(--accent), 0 14px 26px -16px var(--accent); }
+  .support .button:hover { transform: scale(1.03); }
+  #pay:hover { transform: scale(1.035); box-shadow: 0 16px 34px -14px var(--rose); }
+  .qr:hover { transform: scale(1.06); }
+}
+.qr { transition: transform 0.32s var(--spring); }
+.amounts label:active span { transform: scale(0.96); }
+.support .button:active { transform: scale(0.97); }
+.to .button.done { box-shadow: inset 0 0 0 2px #16a34a; }
+
+.thanks { padding-top: 12vh; padding-bottom: 14vh; text-align: center; }
+.thanks h1 { margin: 18px 0 0; font-size: clamp(3rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
+.thanks .lead { margin: 16px auto 0; color: var(--muted); font-size: 1.2rem; }
+.thanks .doing { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.thanks .button { min-height: 50px; padding: 10px 24px; }
+.big-heart { width: 84px; height: 84px; color: var(--rose); overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hello h1, .hello .lead, .pair > *, .gift { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hello .lead { animation-delay: 0.05s; }
+  .pair > :first-child { animation-delay: 0.1s; }
+  .pair > :last-child { animation-delay: 0.17s; }
+  .gift { animation-delay: 0.24s; }
+  #pay svg { animation: beat 2.6s ease-in-out 1.2s infinite; }
+  #pay:hover svg { animation: beat 0.95s ease-in-out infinite; }
+  .roll { animation: roll 0.34s var(--spring); }
+  .turn .qr { animation: turn 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+  .turn .to { animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+  .big-heart { animation: pop 0.7s var(--spring) both, beat 1.5s ease-in-out 0.9s infinite; }
+  .thanks h1 { animation: rise 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .thanks .lead { animation: rise 0.6s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .thanks .doing { animation: rise 0.6s 0.33s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support :is(.button, .qr, .amounts span), .support .toggle::before { transition: none; }
+  .support :is(.button, .qr, .amounts label:hover span):is(:hover, :active, span) { transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes roll { from { opacity: 0; transform: translateY(12px); } }
+@keyframes turn { from { opacity: 0; transform: rotateY(70deg) scale(0.92); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.2); } }
+@keyframes beat {
+  0%, 40%, 100% { scale: 1; }
+  12% { scale: 1.24; }
+  22% { scale: 1; }
+  30% { scale: 1.13; }
+}

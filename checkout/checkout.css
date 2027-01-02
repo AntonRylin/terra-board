@@ -1,0 +1,331 @@
+/* The checkout page (owner's pick, 19 December 2026), in the colours of ../pricing/pricing.css:
+   everything side by side on a wide screen, two steps on a narrow one. */
+.pay .site-header .wrap,
+.pay .site-footer .wrap,
+.pay .area {
+  max-width: 1040px;
+}
+.pay .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.pay .back:hover {
+  color: var(--ink);
+}
+.pay .area {
+  position: relative;
+  padding-top: 28px;
+  padding-bottom: 72px;
+}
+.pay h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.pay h1:focus {
+  outline: none;
+}
+/* Until the form is there: out of sight but laid out, so Paddle measures its real width. */
+body:not(.ready) #pay {
+  position: absolute;
+  inset: 0 20px auto;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.box {
+  padding: 22px 18px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+  color: var(--card-ink);
+}
+.box + .box {
+  margin-top: 14px;
+}
+.order-head,
+.mini {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.order-head {
+  align-items: baseline;
+}
+.order-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.order-head a,
+.mini a {
+  font-size: 0.95rem;
+}
+.order .what {
+  margin: 6px 0 10px;
+  color: var(--card-muted);
+  font-size: 1rem;
+}
+.order .who {
+  margin: 0 0 18px;
+  color: var(--card-muted);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.order .who b {
+  color: var(--card-ink);
+  font-weight: 650;
+}
+.order .big {
+  margin: 0;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.order .big small {
+  margin-left: 8px;
+  color: var(--card-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.sum {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.sum div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--card-muted);
+}
+.sum .total {
+  color: var(--card-ink);
+  font-weight: 650;
+}
+.sum dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.order .then {
+  margin: 16px 0 0;
+  color: var(--card-muted);
+  font-size: 0.95rem;
+}
+.order .mind {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-wrap: balance;
+}
+/* Our country field, drawn like Paddle's fields under it (its checkout styles) */
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-bottom: 22px;
+}
+.place[hidden],
+.place [hidden] {
+  display: none;
+}
+.place label {
+  flex: 2 1 160px;
+  font-size: 0.875rem;
+}
+.place #zip-box {
+  flex: 1 1 110px;
+}
+.place :is(select, input) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--field-edge, #d2d2ce);
+  border-radius: 12px;
+  background-color: var(--field, #fff);
+  color: var(--card-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.place select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23808080' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 15px center;
+  background-repeat: no-repeat;
+  appearance: none;
+}
+.place :is(select, input):focus-visible {
+  border-color: var(--accent, #2563d9);
+  outline: 2px solid var(--accent, #2563d9);
+  outline-offset: 1px;
+}
+.place p {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  color: var(--card-muted);
+  font-size: 0.95rem;
+}
+.place p:empty {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .pay {
+    --field: #1c1c1c;
+    --field-edge: #3a3a3a;
+  }
+}
+#card {
+  transition: opacity 0.15s;
+}
+#card[inert] {
+  opacity: 0.38;
+}
+#go {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 16px;
+  font-size: 1.06rem;
+}
+.stages {
+  display: flex;
+  gap: 18px;
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  list-style: none;
+}
+.stages [aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+}
+.mini {
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 20px 18px;
+  border-radius: 22px;
+  background: var(--chip);
+}
+.mini p {
+  margin: 0;
+}
+.mini .name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.mini .amount {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-align: right;
+  white-space: nowrap;
+}
+.mini small {
+  display: block;
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.pay .legal {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.legal span {
+  white-space: nowrap;
+}
+
+/* Which of the heading's words, and on a phone which step */
+.pay h1 span {
+  display: none;
+}
+@media (max-width: 859px) {
+  .pay .area {
+    max-width: 620px;
+  }
+  [data-step='1'] h1 .first,
+  [data-step='2'] h1 .second {
+    display: inline;
+  }
+  [data-step='1'] .mini,
+  [data-step='2'] .order {
+    display: none;
+  }
+  /* Still laid out on step 1: Paddle's form is already loading there. */
+  [data-step='1'] .form-box {
+    position: absolute;
+    width: calc(100% - 40px);
+    height: 0;
+    padding-block: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+/* Paddle's form is never narrower than 286px. */
+@media (max-width: 374px) {
+  [data-step='2'] .box {
+    margin-inline: -12px;
+    padding-inline: 8px;
+  }
+}
+@media (min-width: 860px) {
+  .pay h1 .wide {
+    display: inline;
+  }
+  .stages,
+  .mini,
+  #go {
+    display: none;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .box {
+    padding: 32px;
+    border-radius: 28px;
+  }
+  .box + .box {
+    margin-top: 0;
+  }
+}
+
+/* The message while it opens, and when it can't */
+#say {
+  max-width: 36em;
+  padding: 40px 0 24px;
+}
+#say h1 {
+  margin-bottom: 12px;
+}
+#say .doing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+#say .button {
+  min-height: 52px;
+  padding: 12px 24px;
+}

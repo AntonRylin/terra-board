@@ -1,0 +1,176 @@
+/* "Use your boards in Claude": the app's own pop-up (src/components/ClaudeOffer.tsx), on the home page. */
+.co {
+  --co: 112px;
+  --co-card: #f4f5fb;
+  --co-ink: #111112;
+  --co-soft: #55555a;
+  --co-blue: #2563d9;
+  --co-on-blue: #fff;
+  --co-quiet: rgb(20 40 90 / 8%);
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 48px 40px 32px;
+  overflow: auto;
+  border: 0;
+  border-radius: 28px;
+  outline: none;
+  background: var(--co-card);
+  color: var(--co-ink);
+  box-shadow: 0 40px 100px -20px rgb(0 0 0 / 45%);
+  text-align: center;
+}
+:root[data-theme='dark'] .co {
+  --co-card: #20222a;
+  --co-ink: #f5f5f4;
+  --co-soft: #b4b5bb;
+  --co-blue: #7fb0ff;
+  --co-on-blue: #04122b;
+  --co-quiet: rgb(160 190 255 / 12%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .co {
+    --co-card: #20222a;
+    --co-ink: #f5f5f4;
+    --co-soft: #b4b5bb;
+    --co-blue: #7fb0ff;
+    --co-on-blue: #04122b;
+    --co-quiet: rgb(160 190 255 / 12%);
+  }
+}
+.co::backdrop { background: rgb(0 0 0 / 50%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.co-pair { display: flex; align-items: center; justify-content: center; }
+.co-terra, .co-claude { position: relative; display: grid; flex: none; place-items: center; }
+.co-terra { width: var(--co); height: var(--co); border-radius: calc(var(--co) * 0.318); background: #0b0b0c; color: #fff; }
+.co-terra svg { width: 60%; height: 60%; overflow: visible; }
+.co-claude { width: calc(var(--co) * 1.09); height: calc(var(--co) * 1.09); margin-left: calc(var(--co) * -0.114); }
+.co-cookie { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-star { position: relative; width: 52%; height: 52%; }
+.co-star svg { display: block; width: 100%; height: 100%; }
+.co h2 { margin: 28px 0 0; color: inherit; font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -0.02em; text-wrap: balance; }
+.co p { margin: 12px 0 0; color: var(--co-soft); font-size: 16px; line-height: 24px; text-wrap: balance; }
+.co-actions { display: flex; gap: 10px; margin-top: 32px; }
+.co-actions > * {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--co-quiet);
+  color: var(--co-ink);
+  font: 600 16px/1.2 var(--font-ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-radius 200ms cubic-bezier(0.2, 0, 0, 1), filter 150ms;
+}
+.co-actions .co-add { background: var(--co-blue); color: var(--co-on-blue); }
+.co-actions > :hover { filter: brightness(1.08); }
+.co-actions > :active { border-radius: 16px; }
+.co :is(a, button):focus-visible { outline: 3px solid var(--co-blue); outline-offset: 3px; }
+.co-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--co-soft); cursor: pointer; }
+.co-x:hover { background: var(--co-quiet); }
+.co-x svg { width: 20px; height: 20px; }
+a.app-chip.co-open { color: inherit; text-decoration: none; cursor: pointer; transition: border-color 150ms, background 150ms; }
+a.app-chip.co-open:hover { border-color: #d97757; background: rgb(217 119 87 / 12%); }
+
+/* Phones: a card at the bottom, as in the Android app. */
+@media (max-width: 600px) {
+  .co { --co: 96px; width: calc(100vw - 16px); max-width: none; margin: auto auto calc(8px + env(safe-area-inset-bottom, 0px)); padding: 44px 16px 16px; }
+  .co h2 { font-size: 28px; line-height: 34px; }
+  .co-actions { gap: 8px; margin-top: 28px; }
+  .co-actions > * { min-height: 56px; border-radius: 28px; }
+  .co-actions .co-add { flex: 1.6; }
+}
+@media (max-height: 460px) {
+  .co { --co: 64px; padding: 24px 32px 20px; }
+  .co h2 { margin-top: 14px; }
+  .co-actions { margin-top: 18px; }
+}
+
+/* The motion of the app: the tiles meet, the X flies together, the star turns open. */
+.co[open] { animation: co-in 420ms cubic-bezier(0.2, 1.1, 0.32, 1) both; }
+.co[open]::backdrop { animation: co-fade 260ms ease-out both; }
+.co-terra { animation: co-from-left 620ms cubic-bezier(0.3, 1.5, 0.5, 1) 140ms both; }
+.co-claude { animation: co-from-right 620ms cubic-bezier(0.3, 1.5, 0.5, 1) 220ms both; }
+.co-terra line { animation: co-stroke 560ms cubic-bezier(0.2, 1.2, 0.35, 1) calc(320ms + var(--i) * 55ms) both; }
+.co-star { animation: co-open 820ms cubic-bezier(0.2, 1.25, 0.35, 1) 380ms both; }
+.co-star svg { animation: co-spin 24s linear 1.2s infinite; }
+.co-cookie { animation: co-spin 30s linear infinite reverse; }
+.co h2 { animation: co-rise 460ms cubic-bezier(0.2, 0.9, 0.3, 1) 260ms both; }
+.co p { animation: co-rise 460ms cubic-bezier(0.2, 0.9, 0.3, 1) 330ms both; }
+@keyframes co-in { from { opacity: 0; transform: translateY(24px) scale(0.94); } }
+@keyframes co-fade { from { opacity: 0; } }
+@keyframes co-from-left { from { opacity: 0; transform: translateX(-36px) scale(0.5) rotate(-14deg); } }
+@keyframes co-from-right { from { opacity: 0; transform: translateX(36px) scale(0.5) rotate(14deg); } }
+@keyframes co-stroke { from { opacity: 0; transform: translate(calc(var(--x) * 34px), calc(var(--y) * 34px)); } }
+@keyframes co-open { from { opacity: 0; transform: rotate(-200deg) scale(0.2); } }
+@keyframes co-spin { to { transform: rotate(360deg); } }
+@keyframes co-rise { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 600px) {
+  .co[open] { animation: co-up 560ms cubic-bezier(0.2, 1.12, 0.32, 1) both; }
+  @keyframes co-up { from { transform: translateY(110%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co, .co *, .co::backdrop { animation: none !important; transition: none !important; }
+}
+
+/* On the page itself: a part of its own, what people ask Claude flying into the board. */
+.co-band {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  margin-top: 14px;
+  padding: 84px 30px 76px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(46% 70% at 66% 22%, rgb(217 119 87 / 24%), transparent 70%),
+    radial-gradient(46% 70% at 34% 26%, rgb(90 140 255 / 20%), transparent 70%),
+    var(--paper);
+  text-align: center;
+  scroll-margin-top: 100px;
+}
+.co-band .co-pair { --co: 148px; }
+.co-band h3 { margin: 40px 0 0; font: 700 clamp(32px, 4.6vw, 52px)/1.06 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.co-band p { max-width: 30em; margin: 16px 0 0; color: var(--muted); font-size: 18px; line-height: 1.5; text-wrap: balance; }
+.co-band .button { box-sizing: border-box; margin-top: 32px; }
+.co-ask {
+  position: absolute;
+  padding: 11px 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 45%);
+}
+.co-ask:nth-of-type(1) { top: 74px; left: 6%; rotate: -4deg; }
+.co-ask:nth-of-type(2) { top: 188px; left: 3.5%; rotate: 3deg; }
+.co-ask:nth-of-type(3) { top: 70px; right: 5.5%; rotate: 4deg; }
+.co-ask:nth-of-type(4) { top: 190px; right: 4%; rotate: -3deg; }
+.co-ask { animation: co-land 760ms cubic-bezier(0.2, 1.15, 0.35, 1) calc(520ms + var(--n) * 110ms) both, co-float calc(6s + var(--n) * 0.7s) ease-in-out calc(1.6s + var(--n) * 0.4s) infinite alternate; }
+.co-band h3 { animation: co-rise 460ms cubic-bezier(0.2, 0.9, 0.3, 1) 260ms both; }
+.co-band p { animation: co-rise 460ms cubic-bezier(0.2, 0.9, 0.3, 1) 330ms both; }
+@keyframes co-land { from { opacity: 0; transform: translate(var(--from), 30px) scale(0.6); } }
+@keyframes co-float { to { translate: 0 -10px; } }
+@media (max-width: 1080px) {
+  .co-band { padding: 56px 20px 48px; }
+  .co-band .co-pair { --co: 116px; }
+  .co-asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; order: 5; margin-top: 30px; }
+  .co-ask { position: static; rotate: none !important; padding: 9px 14px; font-size: 14px; white-space: normal; box-shadow: none; }
+}
+@media (max-width: 600px) { .co-band p { font-size: 16px; } .co-band .button { justify-content: center; width: 100%; max-width: 320px; } }
+
+/* Its motion waits until it is on the screen. */
+.co-wait, .co-wait * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .co-band * { animation: none !important; } }
+
+/* Terra's black tile stays visible on a dark page. */
+.co-band .co-terra { box-shadow: 0 0 0 1px rgb(255 255 255 / 16%); }

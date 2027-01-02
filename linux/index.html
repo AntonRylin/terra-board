@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra Board for Linux (beta) – free offline whiteboard</title>
+<meta name="description" content="Terra Board for Linux, beta: a free whiteboard as a .deb for Ubuntu and Debian, or an AppImage for other distributions. Works offline.">
+<link rel="canonical" href="https://terraboard.app/linux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terra Board">
+<meta property="og:title" content="Terra Board for Linux (beta)">
+<meta property="og:description" content="A free whiteboard for Linux. .deb for Ubuntu and Debian, AppImage for other distributions.">
+<meta property="og:url" content="https://terraboard.app/linux/">
+<meta property="og:image" content="https://terraboard.app/img/og-image.png">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../style.css?v=2027-01-02">
+<link rel="stylesheet" href="../menu.css?v=2">
+<script src="../menu.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="tb tb-page">
+  <div class="tb-wrap">
+    <div class="tb-bar">
+      <a class="tb-logo" href="../" aria-label="Terra Board home"><img src="../img/boards/terra.webp" alt="" width="26" height="26"><b>Terra Board</b></a>
+      <nav class="tb-nav" aria-label="Main">
+        <details class="tb-drop tb-product">
+          <summary>Product<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="tb-pop">
+            <a class="tb-card" href="../#features"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></i><span><b>Features</b><small>Notes, PDFs, tables and drawing</small></span></a>
+            <a class="tb-card" href="../collaborative-whiteboard/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><span><b>Teams</b><small>Work on one board together</small></span></a>
+            <a class="tb-card" href="../mcp-whiteboard/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></i><span><b>AI</b><small>Works with Claude and Codex</small></span></a>
+            <a class="tb-card" href="../#enterprise"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></i><span><b>Enterprise</b><small>Your own server and sign-on</small></span></a>
+          </div>
+        </details>
+        <a class="tb-link tb-pricing" href="../pricing/">Pricing</a>
+        <a class="tb-icon tb-heart" href="../support-us/" aria-label="Support Terra Board" title="Support Terra Board"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></a>
+        <a class="tb-icon" href="https://github.com/AntonRylin/terra-board" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.01-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+        <a class="tb-icon" href="https://discord.com/invite/kfTbsN7eF7" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13 12.3 12.3 0 0 1-1.88.89.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .04-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg></a>
+        <a class="tb-link" href="https://app.terraboard.app">Open in browser</a>
+        <a class="tb-link tb-strong" href="../pricing/#manage" data-account>Sign in</a>
+        <a class="tb-get" href="../download/">Download</a>
+        <details class="tb-drop tb-phone">
+          <summary aria-label="Menu"><span class="tb-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="tb-shut"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></summary>
+          <div class="tb-pop">
+            <a class="tb-card" href="../#features"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></i><span><b>Features</b><small>Notes, PDFs, tables and drawing</small></span></a>
+            <a class="tb-card" href="../collaborative-whiteboard/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><span><b>Teams</b><small>Work on one board together</small></span></a>
+            <a class="tb-card" href="../mcp-whiteboard/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></i><span><b>AI</b><small>Works with Claude and Codex</small></span></a>
+            <a class="tb-card" href="../#enterprise"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></i><span><b>Enterprise</b><small>Your own server and sign-on</small></span></a>
+            <hr>
+            <a class="tb-line" href="../pricing/">Pricing</a>
+            <a class="tb-line" href="https://app.terraboard.app">Open in browser</a>
+            <a class="tb-line" href="../pricing/#manage" data-account>Sign in</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap article">
+    <h1>Terra Board for Linux <span style="font-weight:500;color:var(--muted)">(beta)</span></h1>
+    <p class="lead" style="margin-left:0">The same free whiteboard as on Windows, for 64-bit Linux. It works offline and keeps your boards in <code>~/.local/share/Terra Board</code>.</p>
+
+    <h2>Ubuntu, Debian, Linux Mint, Pop!_OS</h2>
+    <div class="download-box">
+      <a class="button" data-linux-file="terra-board_amd64.deb" href="https://github.com/AntonRylin/terra-board/releases/download/v1.9.59/terra-board_amd64.deb">Download the .deb</a>
+      <p class="small">Recommended · x64 · install it with your software centre, or in a terminal:</p>
+    </div>
+    <pre><code>sudo apt install ./terra-board_amd64.deb</code></pre>
+
+    <h2>Other distributions: AppImage</h2>
+    <p>One file that runs on most distributions and updates itself. It needs FUSE 2 (on Ubuntu 24.04: <code>sudo apt install libfuse2t64</code>).</p>
+    <div class="download-box">
+      <a class="button" data-linux-file="Terra-Board-x86_64.AppImage" href="https://github.com/AntonRylin/terra-board/releases/download/v1.9.59/Terra-Board-x86_64.AppImage">Download the AppImage</a>
+    </div>
+    <pre><code>chmod +x Terra-Board-x86_64.AppImage
+./Terra-Board-x86_64.AppImage</code></pre>
+    <p class="small">On Ubuntu 24.04 and later the AppImage starts with Chromium's sandbox turned off, because the system blocks it for apps outside a package. If you add web pages to your boards, use the .deb.</p>
+
+    <h2>What's different on Linux</h2>
+    <ul class="plain-list">
+      <li><strong>Beta:</strong> it passes our automated tests on Ubuntu 24.04, but fewer people use it than the Windows version. Tell us what breaks on <a href="https://github.com/AntonRylin/terra-board/issues">GitHub</a> or <a href="https://discord.com/invite/kfTbsN7eF7">Discord</a>.</li>
+      <li><strong>Updates:</strong> the AppImage updates itself. The .deb tells you when a new version is out.</li>
+      <li><strong>Office files</strong> need LibreOffice installed (<code>sudo apt install libreoffice</code>).</li>
+      <li><strong>Copy text from images</strong> needs Tesseract (<code>sudo apt install tesseract-ocr</code>).</li>
+      <li>The handwriting font is only on Windows; Linux uses a fallback font.</li>
+    </ul>
+    <p class="small"><a class="linux-version" data-linux-page href="https://github.com/AntonRylin/terra-board/releases/tag/v1.9.59">Version 1.9.59 · What’s new</a> · Checksums: <a data-linux-file="SHA256SUMS-linux.txt" href="https://github.com/AntonRylin/terra-board/releases/download/v1.9.59/SHA256SUMS-linux.txt">SHA256SUMS-linux.txt</a> · <a data-linux-page href="https://github.com/AntonRylin/terra-board/releases/tag/v1.9.59">All files of this release</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Terra Board by Social Artworks · Free to use</p>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="mailto:support@terraboard.app">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../impressum/">Impressum</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refunds/">Refunds</a>
+      <a href="../withdraw/">Withdraw from contract</a>
+      <a href="../licenses/">Licenses</a>
+      <a href="mailto:support@terraboard.app">Report a problem or illegal content: support@terraboard.app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
